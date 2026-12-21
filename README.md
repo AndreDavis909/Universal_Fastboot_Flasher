@@ -1,10 +1,10 @@
 # Universal Fastboot Flasher (Windows / Linux / macOS)
 
-A cross-platform graphical utility built with Python (Tkinter) for flashing Xiaomi, Redmi, and POCO devices in Fastboot mode using stock `.bat` and `.sh` scripts[cite: 11, 13].
+A cross-platform graphical utility built with Python (Tkinter) for flashing Xiaomi, Redmi, and POCO devices in Fastboot mode using stock `.bat` and `.sh` scripts
 
-> **Changelog (2.0):** Minor fix — hid `fetch:super` noise in the log (caused by a newer Platform-Tools version)[cite: 13].
+> **Changelog (2.0):** Minor fix — hid `fetch:super` noise in the log (caused by a newer Platform-Tools version)
 >
-> **Note:** Instructions inside the archive are also available in RU, EN, and CN (`Instructions.txt`, `Инструкция.txt`, `操作说明.txt`)[cite: 11, 12].
+> **Note:** Instructions inside the archive are also available in RU, EN, and CN (`Instructions.txt`, `Инструкция.txt`, `操作说明.txt`)
 
 ## Key Features
 
