@@ -1,0 +1,73 @@
+
+2.0 — 小幅修复：隐藏了日志中的 fetch:super 噪音（由较新版本的 Platform-Tools 导致）。
+
+Universal Fastboot Flasher (Windows 10,11/ Linux / macOS)
+基于 Python (Tkinter) 的跨平台图形工具，用于在 Fastboot 模式下根据官方 .bat 和 .sh 脚本刷写 Xiaomi / Redmi / POCO 设备。
+
+默认脚本安全选择：已考虑这一重要细节——工具始终优先查找 flash_all.bat 或 flash_all.sh
+（不锁定 Bootloader 的全新刷写）。与 MiFlash 默认常选 flash_all_lock.bat 不同，这能降低因疏忽
+误锁 Bootloader 导致变砖的概率，尤其适合首次接触刷机模式的用户。
+刷机前会自动检查设备代号、antirollback（防回滚）版本以及 Bootloader 状态。
+
+Windows 10,11 准备与运行
+1. 安装 Python：从官方网站下载安装包：
+   https://www.python.org/ftp/python/3.15.3/python-3.15.3-amd64.exe
+   在安装程序首个界面中，务必勾选“Add python.exe to PATH”。
+   请确保组件中包含“tcl/tk and IDLE”（Tkinter 图形界面运行所需）。
+2. 安装驱动：运行 Driver_adb_fastboot_for_windows.exe（或安装对应设备的 ADB / Fastboot 驱动）。
+3. 运行工具：打开工具所在文件夹，双击运行 Universal_Fastboot_Flasher.py，
+   或在命令提示符 / 终端中执行：
+   python Universal_Fastboot_Flasher.py
+------------------------------------------------------------------------------
+
+Linux 运行方法（Ubuntu / Debian 等发行版）
+在包含 Universal_Fastboot_Flasher.py 的文件夹中打开终端。
+第二种方式：使用以下命令进入该文件夹：
+   cd "/工具文件夹路径/Universal_Fastboot_Flasher_2.0"
+
+1. 更新软件包列表并安装 Tkinter：
+   sudo apt update
+   sudo apt install python3-tk
+2. 配置 USB 访问权限（udev 规则），以便无需 sudo 即可在 Fastboot 和 ADB 模式下识别设备：
+   — 使用附带的配置脚本自动完成（脚本会自动赋予自身执行权限并请求 root 权限）：
+     bash setup_udev_linux.sh
+   — 或在终端中手动执行以下命令：
+     echo 'SUBSYSTEM=="usb", ATTR{idVendor}=="18d1", MODE="0666", GROUP="plugdev"' | sudo tee /etc/udev/rules.d/51-android.rules
+     echo 'SUBSYSTEM=="usb", ATTR{idVendor}=="2717", MODE="0666", GROUP="plugdev"' | sudo tee -a /etc/udev/rules.d/51-android.rules
+     sudo chmod a+r /etc/udev/rules.d/51-android.rules
+     sudo udevadm control --reload-rules
+     sudo udevadm trigger
+   应用规则后，请重新插拔手机 USB 数据线。
+3. 为脚本添加执行权限并启动工具：
+   chmod +x Universal_Fastboot_Flasher.py
+   python3 Universal_Fastboot_Flasher.py
+------------------------------------------------------------------------------
+
+macOS 运行方法
+在包含 Universal_Fastboot_Flasher.py 的文件夹中打开“终端（Terminal）”。
+第二种方式：使用以下命令进入该文件夹：
+   cd "/工具文件夹路径/Universal_Fastboot_Flasher_2.0"
+
+1. 检查 Python 3 与 Tkinter：
+   python3 --version
+   python3 -c "import tkinter; print('Tkinter OK')"
+   若尚未安装 Python 3 或 Tkinter，可通过 Homebrew: brew install python-tk   或 python.org 官方安装包进行安装。
+2. 为脚本添加执行权限：
+   chmod +x Universal_Fastboot_Flasher.py
+3. 启动工具：
+   python3 Universal_Fastboot_Flasher.py
+
+提示：若 macOS 因 Gatekeeper 隔离阻止运行 bin/darwin/ 中的 fastboot 或 adb，工具启动时会尝试清除隔离属性
+并进行本地签名；如仍被拦截，可在“系统设置 -> 隐私与安全性”中允许运行。
+------------------------------------------------------------------------------
+
+刷机步骤
+1. 确认所选固件文件夹中包含 images/ 子文件夹以及所需的 .bat 或 .sh 刷机脚本
+   （例如全新刷写可选 flash_all.bat / flash_all.sh，保留用户数据可选
+   flash_all_except_data_storage.bat / flash_all_except_data_storage.sh）。
+2. 在工具界面中选择固件文件夹和对应的刷机脚本。
+3. 将手机进入 Fastboot 模式：同时按住“音量减”和“电源键”，直到出现 FASTBOOT 画面
+   （若已开启 USB 调试，也可直接点击界面中的“重启至 Fastboot (ADB)”按钮）。
+4. 使用支持数据传输的可靠 USB 数据线连接手机与电脑，并确保电量充足。
+5. 在工具中点击“检查设备”，等待识别机型与相关参数。
+6. 确认识别设备且检查通过后开始刷机；刷机完成前请勿断开数据线或关闭设备电源。

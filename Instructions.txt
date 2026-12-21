@@ -1,0 +1,79 @@
+
+2.0 — Minor fix: hid fetch:super noise in the log (caused by a newer Platform-Tools version).
+
+Universal Fastboot Flasher (Windows 10,11/ Linux / macOS)
+A cross-platform graphical utility built with Python (Tkinter) for flashing Xiaomi / Redmi / POCO devices
+in Fastboot mode using stock .bat and .sh scripts.
+
+Safe default script selection: an important nuance is accounted for — the utility always looks for
+flash_all.bat or flash_all.sh first (a clean flash without locking the bootloader). Unlike MiFlash,
+where flash_all_lock.bat is often selected by default, this reduces the chance of accidentally
+locking the bootloader and bricking the device due to oversight, especially for users encountering
+flashing modes for the first time.
+Before flashing, the utility checks the device codename, antirollback version, and bootloader status.
+
+Setup and Launch on Windows 10,11
+1. Install Python: download the installer from the official website:
+   https://www.python.org/ftp/python/3.15.3/python-3.15.3-amd64.exe
+   On the first installer screen, be sure to check "Add python.exe to PATH".
+   Make sure "tcl/tk and IDLE" is selected in the components (required for the Tkinter graphical interface).
+2. Install drivers: run Driver_adb_fastboot_for_windows.exe.
+3. Launch: open the utility folder and run Universal_Fastboot_Flasher.py by double-clicking it
+   or via Command Prompt / Terminal:
+   python Universal_Fastboot_Flasher.py
+------------------------------------------------------------------------------
+
+Launch on Linux (Ubuntu / Debian & others)
+Open a terminal in the folder containing Universal_Fastboot_Flasher.py.
+Second option: navigate to the folder using:
+   cd "/path/to/folder/Universal_Fastboot_Flasher_2.0"
+
+1. Update package lists and install Tkinter:
+   sudo apt update
+   sudo apt install python3-tk
+2. Configure USB permissions (udev) so the utility can detect the device in Fastboot and ADB without sudo:
+   - Automatically using the included helper script (grants itself executable permissions and prompts for root privileges):
+     bash setup_udev_linux.sh
+   - Or manually in Terminal:
+     echo 'SUBSYSTEM=="usb", ATTR{idVendor}=="18d1", MODE="0666", GROUP="plugdev"' | sudo tee /etc/udev/rules.d/51-android.rules
+     echo 'SUBSYSTEM=="usb", ATTR{idVendor}=="2717", MODE="0666", GROUP="plugdev"' | sudo tee -a /etc/udev/rules.d/51-android.rules
+     sudo chmod a+r /etc/udev/rules.d/51-android.rules
+     sudo udevadm control --reload-rules
+     sudo udevadm trigger
+   Reconnect the phone's USB cable after applying the rules.
+3. Make the script executable and run the utility:
+   chmod +x Universal_Fastboot_Flasher.py
+   python3 Universal_Fastboot_Flasher.py
+------------------------------------------------------------------------------
+
+Launch on macOS
+Open Terminal in the folder containing Universal_Fastboot_Flasher.py.
+Second option: navigate to the folder using:
+   cd "/path/to/folder/Universal_Fastboot_Flasher_2.0"
+
+1. Check Python 3 and Tkinter:
+   python3 --version
+   python3 -c "import tkinter; print('Tkinter OK')"
+   If Python 3 or Tkinter is not installed, the easiest way is via Homebrew: brew install python-tk
+   or the official installer from python.org.
+2. Make the script executable:
+   chmod +x Universal_Fastboot_Flasher.py
+3. Run the utility:
+   python3 Universal_Fastboot_Flasher.py
+
+Note: If macOS blocks fastboot or adb binaries in bin/darwin/ due to Gatekeeper quarantine, the utility
+attempts to clear quarantine attributes and sign them locally on startup; if needed, allow them in
+"System Settings -> Privacy & Security".
+------------------------------------------------------------------------------
+
+Flashing Steps
+1. Make sure the selected firmware folder contains the images/ subfolder and the required .bat or .sh script
+   (for example, flash_all.bat / flash_all.sh for a clean install or
+   flash_all_except_data_storage.bat / flash_all_except_data_storage.sh to keep user data).
+2. Select the firmware folder and the desired script in the utility interface.
+3. Boot the phone into Fastboot mode: hold Volume Down and Power until the FASTBOOT screen appears
+   (or click "To Fastboot (ADB)" if USB Debugging is enabled).
+4. Connect the device to the PC using a reliable USB data cable and make sure the battery level is sufficient.
+5. Click "Check Device" in the utility and wait for the model and parameters to be detected.
+6. Once the device is detected and pre-flash checks pass, start flashing and do not disconnect the cable
+   or power off the device until it finishes.
